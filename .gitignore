@@ -1,0 +1,12 @@
+# Arduino / PlatformIO
+.pio/
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
