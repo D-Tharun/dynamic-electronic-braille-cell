@@ -1,9 +1,8 @@
 # Dynamic Electronic Braille Cell Display Node
 
-[![Course](https://img.shields.io/badge/Course-21GNP301L%20Community%20Connect-blue.svg)](#academic-context--team)
-[![Platform](https://img.shields.io/badge/MCU-ESP32%20DevKit%20V1%20%7C%20PCA9685-00979D.svg)](#hardware-architecture--bill-of-materials)
-[![Actuators](https://img.shields.io/badge/Actuators-6x%20MG90S%20Metal--Gear%20Servos-purple.svg)](#hardware-architecture--bill-of-materials)
-[![Cost](https://img.shields.io/badge/BOM%20Cost-%3C%20%E2%82%B92%2C350%20(%2428)-green.svg)](#experimental-outputs--results)
+[![Platform](https://img.shields.io/badge/MCU-ESP32%20DevKit%20V1%20%7C%20PCA9685-00979D.svg)](#4-circuit-diagram--hardware-design)
+[![Actuators](https://img.shields.io/badge/Actuators-6x%20MG90S%20Metal--Gear%20Servos-purple.svg)](#4-circuit-diagram--hardware-design)
+[![Cost](https://img.shields.io/badge/BOM%20Cost-%3C%20%E2%82%B92%2C350%20(%2428)-green.svg)](#6-experimental-outputs--results)
 
 A low-cost, high-torque **Dynamic Electronic Braille Cell Display Node** designed to make real-time tactile Braille literacy accessible for visually impaired learners and special-education schools. Built with an **ESP32 DevKit V1**, an **NXP PCA9685 16-channel 12-bit I2C PWM driver**, and **six TowerPro MG90S metal-gear micro servos** powered by an isolated **5V 5A** rail with **1000 µF** bulk decoupling.
 
@@ -21,7 +20,6 @@ A low-cost, high-torque **Dynamic Electronic Braille Cell Display Node** designe
 6. [Experimental Outputs & Results](#6-experimental-outputs--results)
 7. [How It Is Useful (Community Impact & Future Scope)](#7-how-it-is-useful-community-impact--future-scope)
 8. [Getting Started](#8-getting-started)
-9. [Academic Context & Team](#9-academic-context--team)
 
 ---
 
@@ -150,18 +148,3 @@ All 12 bench validation tests passed—covering I2C `0x40` enumeration (`T1`), s
 3. Wire the hardware per the [Circuit Diagram](docs/images/circuit_diagram.png) (ensure the external **5V 5A** supply powers PCA9685 `V+` with the **1000 µF** decoupling capacitor and shared `GND` bus).
 4. Select **ESP32 Dev Module**, upload, and open Serial Monitor at **115200 baud** (or pair via Bluetooth to **`Braille_Cell_Node`**).
 5. Send text characters (`A–Z`, `0–9`, punctuation) to actuate the 6-dot Braille cell, or `~` to immediately reset all pins to $0^\circ$ baseline.
-
----
-
-## 9. Academic Context & Team
-
-- **Course:** `21GNP301L` — Community Connect
-- **Department:** Electronics and Communication Engineering (ECE), Faculty of Engineering and Technology
-- **Institution:** SRM Institute of Science and Technology, Ramapuram Campus, Chennai – 600089
-- **Project Mentor:** Dr. Shunmugathammal M (Associate Professor, Dept. of ECE)
-- **Team Members:**
-  - **K.K. Riya** (`RA2411004020102`)
-  - **J Vishva** (`RA2411004020107`)
-  - **S Padma Shree** (`RA2411004020111`)
-  - **Tharun D** (`RA2411004020112`)
-- **Date:** October 2026

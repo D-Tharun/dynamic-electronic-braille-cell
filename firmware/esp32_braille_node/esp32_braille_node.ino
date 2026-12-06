@@ -1,9 +1,5 @@
 /*
  * Dynamic Electronic Braille Cell Display Node — ESP32 Firmware
- * Course: 21GNP301L - Community Connect
- * Team: K.K. Riya (RA2411004020102), J Vishva (RA2411004020107),
- *       S Padma Shree (RA2411004020111), Tharun D (RA2411004020112)
- * Mentor: Dr. Shunmugathammal M (Dept. of ECE, SRMIST Ramapuram)
  *
  * Synthesized from the hardware architecture, channel mapping, pulse timing,
  * calibration arrays, and state machine documented in BRAILLE_REPORT.pdf.
