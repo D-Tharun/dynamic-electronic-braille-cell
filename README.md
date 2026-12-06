@@ -55,7 +55,17 @@ The node operates as a four-stage mechatronic pipeline:
 3. **PWM Driver Stage (PCA9685 @ `0x40`):** Uses its onboard 25 MHz oscillator to generate 12-bit, 50 Hz PWM signals across 6 channels.
 4. **Electro-Mechanical Actuation Stage:** Six **MG90S** servos rotate between $0^\circ$ (flush $0\text{ mm}$) and $90^\circ$ ($0.8\text{–}1.0\text{ mm}$ raised), pushing guided vertical brass pins assisted by light return springs.
 
-![System Block Diagram](docs/images/block_diagram.png)
+### System Architecture
+
+```mermaid
+flowchart LR
+    A["User Input Stream<br/>USB-UART (115200 bps)<br/>or Bluetooth SPP"] --> B["ESP32 DevKit V1<br/>ASCII Normalization<br/>+ 6-Bit Grade-1 Lookup"]
+    B -->|"I2C Bus 100 kHz<br/>GPIO 21 SDA / 22 SCL"| C["NXP PCA9685 (0x40)<br/>16-Ch 12-Bit PWM<br/>50 Hz Frame (25 MHz Osc)"]
+    C -->|"6x PWM (Ch 0,1,2,5,3,4)"| D["6x TowerPro MG90S<br/>Metal-Gear Servos<br/>2.2 kg.cm Torque"]
+    D -->|"0 deg / 90 deg Pushrods"| E["2x3 Braille Cell<br/>2.5 mm BANA Pitch<br/>0.88 mm Raised Lift"]
+    P["5V 5A DC Adapter<br/>+ 1000 uF Low-ESR Cap"] -->|"Isolated Servo Rail"| C
+    P -->|"Shared Common GND"| B
+```
 
 ### Mechanical Assembly Guide
 ![Servo Based Braille Dot Assembly Guide](docs/images/assembly_guide.png)
@@ -108,6 +118,23 @@ The node operates as a four-stage mechatronic pipeline:
         : (isRaised ? upPulse[i]   : downPulse[i]);
     ```
 - **Deterministic Non-Blocking State Machine:** Uses a FIFO ring buffer and `millis()` timing (`IDLE -> CHARACTER_RECEIVED -> TRANSLATING -> ACTUATING -> HOLDING (2000 ms) -> CLEARING`) so incoming USB-UART and Bluetooth characters never drop during actuation.
+
+### Closed-Loop Translation & Actuation Workflow
+
+```mermaid
+flowchart TD
+    S(["START / POWER-ON"]) --> I["Init UART (115200 bps), Bluetooth SPP,<br/>I2C (100 kHz), PCA9685 (0x40 @ 50 Hz)<br/>Clear Cell to 0 deg (205 counts)"]
+    I --> Q{"IDLE: Character in<br/>FIFO Ring Queue?"}
+    Q -- "No" --> Q
+    Q -- "Yes" --> N["Normalize Lowercase (a-z -> A-Z)<br/>Lookup 6-Bit Grade-1 Braille Bitmask"]
+    N --> P["Compute Per-Dot PWM Ticks<br/>Apply reverseDir[6], downPulse (205), upPulse (307)"]
+    P --> A["Dispatch 6x PWM over I2C to PCA9685<br/>Actuate MG90S Servos (< 78 ms)"]
+    A --> SP{"Space / Clear<br/>Character?"}
+    SP -- "No" --> H["HOLDING State (2000 ms)<br/>Maintain 2.35 N Tactile Holding Force"]
+    H --> CL["Clear All 6 Dots to 0.00 mm<br/>(120 ms Return-Spring Settle)"]
+    SP -- "Yes" --> CL
+    CL --> Q
+```
 
 ---
 
